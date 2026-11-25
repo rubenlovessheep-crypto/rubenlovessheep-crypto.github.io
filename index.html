@@ -108,9 +108,21 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 20px;
       margin-bottom: 40px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .card {
@@ -358,6 +370,29 @@
         <a class="open-btn download-btn" href="https://github.com/rubenlovessheep-crypto/tool-downloads/releases/download/Tag/office.html" download>⬇ Download HTML</a>
       </div>
 
+      <!-- Pocket Arcade -->
+      <div class="card">
+        <div class="card-header">
+          <div class="icon">🎮</div>
+          <div>
+            <h2>Pocket Arcade</h2>
+            <span class="card-tag">Games</span>
+          </div>
+        </div>
+
+        <p>Een handige verzameling leuke games om direct te spelen op je telefoon of laptop.</p>
+
+        <ul class="features-list">
+          <li>Speel direct in je browser</li>
+          <li>Werkt op mobiel en laptop</li>
+          <li>Ook beschikbaar als HTML-download</li>
+        </ul>
+
+        <a class="open-btn" href="https://rubenlovessheep-crypto.github.io/Pocket-Arcade/">🌐 Open app →</a>
+
+        <a class="open-btn download-btn" href="https://github.com/rubenlovessheep-crypto/tool-downloads/releases/download/Tag/Pocket.Arcade.html" download>⬇ Download HTML</a>
+      </div>
+
       <!-- Skyline Weather -->
       <div class="card">
         <div class="card-header">
@@ -397,7 +432,7 @@
       <button class="close-btn" onclick="document.getElementById('infoModal').close()">×</button>
     </div>
     <div class="modal-body">
-      <p>Hallo! Ik ben Ruben en ik maak web apps. Deze centrale hub is ontworpen om al mijn projecten (Ruben's Tools, Bloom Office en Skyline Weather) snel bij de hand te hebben op zowel mijn telefoon als mijn laptop. Alles werkt supersnel en zonder poespas!</p>
+      <p>Hallo! Ik ben Ruben en ik maak web apps. Deze centrale hub is ontworpen om al mijn projecten (Ruben's Tools, Bloom Office, Skyline Weather en Pocket Arcade) snel bij de hand te hebben op zowel mijn telefoon als mijn laptop. Alles werkt supersnel en zonder poespas!</p>
     </div>
   </dialog>
 
@@ -409,6 +444,7 @@
     </div>
     <div class="modal-body">
       <ul>
+        <li><strong>v1.4 (November 2026):</strong> Pocket Arcade toegevoegd, inclusief een link naar de app en een HTML-download.</li>
         <li><strong>v1.3 (November 2026):</strong> Downloadknoppen voor alle drie de apps toegevoegd.</li>
         <li><strong>v1.2 (November 2026):</strong> Uitgebreide info-blokken en feature-lijstjes toegevoegd.</li>
         <li><strong>v1.1 (November 2026):</strong> Groen thema en Info- en Patch Notes-pop-ups toegevoegd.</li>
