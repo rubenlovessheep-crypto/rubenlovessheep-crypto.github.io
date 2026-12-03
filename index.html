@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ruben Sheep 🐑 | Mijn Web Apps</title>
+  <title>Ruben Sheep 🐑 | Web Apps, Tools & SheepOS</title>
+  <meta name="theme-color" content="#0f1511">
+  <meta name="description" content="Ontdek de web apps, handige tools, games en SheepOS-projecten van Ruben Sheep. Vind snel de site die je zoekt.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%90%91%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #0f1511;
@@ -76,6 +79,58 @@
     header {
       text-align: center;
       margin-bottom: 36px;
+    }
+
+    .brand-mark {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: linear-gradient(145deg, #203126, #17201a);
+      box-shadow: 0 12px 30px rgba(0,0,0,.2), 0 0 28px var(--accent-glow);
+      font-size: 2.6rem;
+    }
+
+    .search-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      margin: 0 auto 24px;
+      max-width: 900px;
+    }
+
+    .search-wrap { position: relative; }
+    .search-wrap span {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 16px 11px 44px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .search-input::placeholder { color: var(--muted); }
+    .results-count { color: var(--muted); text-align: center; font-size: .88rem; margin: -12px 0 18px; }
+    .empty-state { display: none; text-align: center; color: var(--muted); padding: 32px 16px; }
+
+    @media (max-width: 600px) {
+      .search-panel { grid-template-columns: 1fr; }
     }
 
     .badge {
@@ -316,6 +371,7 @@
     </div>
 
     <header>
+      <div class="brand-mark" aria-label="Ruben Sheep logo" role="img">🐑</div>
       <div class="badge">Gemaakt door Ruben Sheep 🐑</div>
       <h1>Hallo, ik ben Ruben!</h1>
       <p class="intro">
@@ -323,10 +379,18 @@
       </p>
     </header>
 
-    <main class="grid">
+    <section class="search-panel" aria-label="Zoek door mijn sites">
+      <label class="search-wrap">
+        <span aria-hidden="true">🔎</span>
+        <input id="siteSearch" class="search-input" type="search" placeholder="Zoek een site of functie…" autocomplete="off" aria-label="Zoek een site of functie">
+      </label>
+    </section>
+    <p id="resultsCount" class="results-count" aria-live="polite"></p>
+
+    <main class="grid" id="siteGrid">
 
       <!-- Ruben's Tools -->
-      <div class="card">
+      <div class="card" data-search="ruben's tools gereedschap toolkit hulpmiddelen converters timers stopwatch pomodoro wachtwoord valuta eenheden procenten rubens-tools">
         <div class="card-header">
           <div class="icon">⚡</div>
           <div>
@@ -349,7 +413,7 @@
       </div>
 
       <!-- Bloom Office -->
-      <div class="card">
+      <div class="card" data-search="bloom office productiviteit documenten offline bloom-office">
         <div class="card-header">
           <div class="icon">🌸</div>
           <div>
@@ -372,7 +436,7 @@
       </div>
 
       <!-- Pocket Arcade -->
-      <div class="card">
+      <div class="card" data-search="pocket arcade games spelletjes browser mobiel laptop pocket-arcade">
         <div class="card-header">
           <div class="icon">🎮</div>
           <div>
@@ -395,7 +459,7 @@
       </div>
 
       <!-- Daily Desk -->
-      <div class="card">
+      <div class="card" data-search="daily desk productiviteit planning dagelijkse werkplek daily-desk">
         <div class="card-header">
           <div class="icon">🗓️</div>
           <div>
@@ -418,7 +482,7 @@
       </div>
 
       <!-- Skyline Weather -->
-      <div class="card">
+      <div class="card" data-search="skyline weather weer buien temperatuur voorspelling plaatsnaam skyline-weather">
         <div class="card-header">
           <div class="icon">⛅</div>
           <div>
@@ -440,7 +504,30 @@
         <a class="open-btn download-btn" href="https://github.com/rubenlovessheep-crypto/tool-downloads/releases/download/Tag/weather.html" download>⬇ Download HTML</a>
       </div>
 
+      <!-- SheepOS -->
+      <div class="card" data-search="sheepos sheep os m5stack cardputer cardputer-adv firmware arduino games snake pong tetris sheep runner wool farm notepad ir remote wifi klok tools flashcards morse habits wifi scanner ns departures ble clicker achievements">
+        <div class="card-header">
+          <div class="icon">🐑</div>
+          <div>
+            <h2>SheepOS</h2>
+            <span class="card-tag">Cardputer firmware</span>
+          </div>
+        </div>
+
+        <p>Een veelzijdig SheepOS-project voor de M5Stack Cardputer en Cardputer-Adv, met games, handige tools en apparaatfuncties.</p>
+
+        <ul class="features-list">
+          <li>Games zoals Snake, Tetris, Sheep Runner & Wool Farm</li>
+          <li>Notities, IR-afstandsbediening, Wi‑Fi & klok</li>
+          <li>Tools voor flashcards, morse, gewoontes en meer</li>
+        </ul>
+
+        <a class="open-btn" href="https://rubenlovessheep-crypto.github.io/Sheepos/" target="_blank" rel="noopener">🌐 Open SheepOS site →</a>
+        <a class="open-btn download-btn" href="https://rubenlovessheep-crypto.github.io/Sheepos/downloads.html" target="_blank" rel="noopener">⬇ Download SheepOS</a>
+      </div>
+
     </main>
+    <p id="emptyState" class="empty-state">Geen sites gevonden. Probeer een andere zoekterm.</p>
 
     <footer>
       Gemaakt door <strong>Ruben Sheep 🐑</strong> · Bekijk al mijn projecten op
@@ -477,6 +564,29 @@
       </ul>
     </div>
   </dialog>
+
+  <script>
+    const siteSearch = document.getElementById('siteSearch');
+    const cards = [...document.querySelectorAll('#siteGrid .card')];
+    const resultsCount = document.getElementById('resultsCount');
+    const emptyState = document.getElementById('emptyState');
+
+    function filterSites() {
+      const query = siteSearch.value.trim().toLocaleLowerCase('nl');
+      let visible = 0;
+      cards.forEach((card) => {
+        const content = `${card.dataset.search || ''} ${card.textContent}`.toLocaleLowerCase('nl');
+        const matches = content.includes(query);
+        card.hidden = !matches;
+        if (matches) visible++;
+      });
+      resultsCount.textContent = query ? `${visible} van ${cards.length} sites gevonden` : `${cards.length} sites`;
+      emptyState.style.display = visible ? 'none' : 'block';
+    }
+
+    siteSearch.addEventListener('input', filterSites);
+    filterSites();
+  </script>
 
 </body>
 </html>
