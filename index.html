@@ -6,19 +6,20 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Ruben Sheep 🐑 | Web apps, tools & SheepOS</title>
+  <title>Ruben Sheep 🐑 | Web apps, tools &amp; SheepOS</title>
   <meta name="description" content="Ontdek de web apps, handige tools, games en SheepOS-projecten van Ruben Sheep. Vind snel de site die je zoekt.">
   <meta name="theme-color" content="#0b130e">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ruben Sheep 🐑 | Web apps, tools & SheepOS">
-  <meta property="og:description" content="Al mijn web apps, tools, games en SheepOS op één plek.">
+  <meta property="og:title" content="Ruben Sheep 🐑 | Web apps, tools &amp; SheepOS">
+  <meta property="og:description" content="Ontdek de web apps, handige tools, games en SheepOS-projecten van Ruben Sheep. Vind snel de site die je zoekt.">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%2338a957%22/%3E%3Crect x=%2224%22 y=%2243%22 width=%225%22 height=%2211%22 rx=%222.5%22 fill=%22%2305200f%22/%3E%3Crect x=%2236%22 y=%2243%22 width=%225%22 height=%2211%22 rx=%222.5%22 fill=%22%2305200f%22/%3E%3Cg fill=%22%23f3faf4%22%3E%3Ccircle cx=%2220%22 cy=%2233%22 r=%228%22/%3E%3Ccircle cx=%2227%22 cy=%2225%22 r=%229.5%22/%3E%3Ccircle cx=%2237%22 cy=%2226%22 r=%229%22/%3E%3Ccircle cx=%2243%22 cy=%2234%22 r=%228%22/%3E%3Ccircle cx=%2232%22 cy=%2236%22 r=%2211%22/%3E%3Ccircle cx=%2222%22 cy=%2240%22 r=%227%22/%3E%3C/g%3E%3Cellipse cx=%2250%22 cy=%2234%22 rx=%227%22 ry=%228.5%22 fill=%22%2305200f%22/%3E%3Cellipse cx=%2245.5%22 cy=%2228%22 rx=%223.2%22 ry=%225%22 transform=%22rotate%28-35 45.5 28%29%22 fill=%22%2305200f%22/%3E%3Ccircle cx=%2252%22 cy=%2232.5%22 r=%221.5%22 fill=%22%23f3faf4%22/%3E%3C/svg%3E">
   <script>
-    /* Thema zo vroeg mogelijk zetten, tegen flitsen */
+    /* Thema en taal zo vroeg mogelijk zetten, tegen flitsen */
     try {
       var t = localStorage.getItem('theme');
       if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      if (localStorage.getItem('lang') === 'en') document.documentElement.lang = 'en';
     } catch (e) {}
   </script>
   <style>
@@ -266,6 +267,20 @@
       .featured .actions { grid-column: 1; align-self: end; }
     }
 
+
+    /* Binnenkort */
+    .section-title { font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .section-sub { color: var(--muted); margin-bottom: 18px; }
+    .card.soon { background: transparent; border-style: dashed; box-shadow: none; }
+    .card.soon:active { background: transparent; }
+    .card.soon .features-list { background: transparent; }
+    .soon-badge {
+      display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px;
+      border: 1px solid var(--accent-text); color: var(--accent-text); font-size: .75rem; font-weight: 700; vertical-align: 2px;
+    }
+    .btn-disabled { border-color: var(--border); color: var(--muted); background: var(--surface); cursor: default; flex: 1; }
+    @media (hover: hover) { .card.soon:hover { background: transparent; border-color: var(--border); } }
+
     .empty-state { display: none; text-align: center; color: var(--muted); padding: 40px 16px; }
     .empty-state.show { display: block; }
     .empty-state .btn { margin-top: 14px; }
@@ -344,6 +359,52 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
     }
+  
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .card[hidden] { display: none !important; }
+    .lang-btn { font-weight: 700; letter-spacing: .02em; }
+    @media (max-width: 430px) { .wordmark-text { display: none; } }
+
+    /* Subtiele animaties (alleen als je geen verminderde beweging wilt) */
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      @keyframes pop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+      @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes dialog-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+      @keyframes sheet-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+      @keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg); } 70% { transform: rotate(7deg); } }
+
+      /* Openingsanimatie: kop en intro */
+      .top-bar { animation: rise .5s cubic-bezier(.2,.7,.2,1) backwards; }
+      .hero h1 { animation: rise .6s .06s cubic-bezier(.2,.7,.2,1) backwards; }
+      .hero .intro { animation: rise .6s .14s cubic-bezier(.2,.7,.2,1) backwards; }
+      .search-bar { animation: rise .6s .2s cubic-bezier(.2,.7,.2,1) backwards; }
+
+      /* Kaarten verschijnen zacht, één voor één */
+      .card.pre { opacity: 0; }
+      .card.in { animation: rise .55s var(--d, 0ms) cubic-bezier(.2,.7,.2,1) backwards; }
+      .card.pop { animation: pop .3s ease-out backwards; }
+
+      .card { transition: border-color .2s, background-color .2s, transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s; }
+      .btn, .chip, .action-btn { transition: background-color .15s, border-color .15s, transform .12s; }
+      .btn:active, .chip:active, .action-btn:active { transform: scale(.97); }
+      .search-input { transition: border-color .15s, box-shadow .2s; }
+
+      @media (hover: hover) {
+        .card:not(.soon):hover { transform: translateY(-3px); box-shadow: 0 14px 30px -16px rgba(0,0,0,.5); }
+        .wordmark:hover .logo { animation: wiggle .6s ease-in-out; }
+      }
+
+      dialog[open] { animation: dialog-in .25s cubic-bezier(.2,.7,.2,1); }
+      dialog[open]::backdrop { animation: fade .25s ease-out; }
+      @media (max-width: 640px) { dialog[open] { animation: sheet-in .3s cubic-bezier(.2,.7,.2,1); } }
+
+      /* Soepele themawissel */
+      .theme-anim, .theme-anim *, .theme-anim *::before, .theme-anim *::after {
+        transition: background-color .35s, color .35s, border-color .35s, box-shadow .35s !important;
+      }
+    }
   </style>
 </head>
 
@@ -357,244 +418,408 @@
 <ellipse cx="45.5" cy="28" rx="3.2" ry="5" transform="rotate(-35 45.5 28)" fill="#05200f"/>
 <circle cx="52" cy="32.5" r="1.5" fill="#f3faf4"/>
 </symbol></svg>
-  <a class="skip-link" href="#siteGrid">Ga naar de apps</a>
+  <a class="skip-link" href="#siteGrid" data-i18n="skip">Ga naar de apps</a>
 
   <div class="container">
 
     <div class="top-bar">
-      <div class="wordmark"><svg class="logo" aria-hidden="true" focusable="false"><use href="#logo"/></svg> Ruben Sheep</div>
+      <div class="wordmark"><svg class="logo" aria-hidden="true" focusable="false"><use href="#logo"/></svg><span class="wordmark-text">Ruben Sheep</span></div>
       <div class="top-actions">
-        <button class="action-btn" id="themeBtn" type="button" aria-label="Wissel tussen licht en donker thema"><span aria-hidden="true">🌗</span><span class="label">Thema</span></button>
-        <button class="action-btn" type="button" data-open="infoModal" aria-label="Info"><span aria-hidden="true">ℹ️</span><span class="label">Info</span></button>
-        <button class="action-btn" type="button" data-open="patchModal" aria-label="Patch notes"><span aria-hidden="true">📋</span><span class="label">Patch notes</span></button>
+        <button class="action-btn lang-btn" id="langBtn" type="button" lang="en" aria-label="Switch to English"><span aria-hidden="true" id="langLabel">EN</span></button>
+        <button class="action-btn" id="themeBtn" type="button" aria-label="Thema: auto"><span aria-hidden="true" id="themeIcon">🌗</span><span class="label" id="themeLabel">Auto</span></button>
+        <button class="action-btn" type="button" data-open="infoModal" data-i18n-attr="aria-label:info" aria-label="Info"><span aria-hidden="true">ℹ️</span><span class="label" data-i18n="info">Info</span></button>
+        <button class="action-btn" type="button" data-open="patchModal" data-i18n-attr="aria-label:patch" aria-label="Patch notes"><span aria-hidden="true">📋</span><span class="label" data-i18n="patch">Patch notes</span></button>
       </div>
     </div>
 
     <header class="hero">
-      <h1>Hallo, ik ben Ruben!</h1>
-      <p class="intro">Hier staan al mijn web apps, tools en games bij elkaar. Alles werkt op je telefoon en laptop, en veel apps kun je ook downloaden om offline te gebruiken.</p>
+      <h1 data-i18n="h1">Hallo, ik ben Ruben!</h1>
+      <p class="intro" data-i18n="intro">Hier staan al mijn web apps, tools en games bij elkaar. Alles werkt op je telefoon en laptop, en veel apps kun je ook downloaden om offline te gebruiken.</p>
     </header>
 
     <div class="search-bar">
       <label class="search-wrap">
         <span class="search-icon" aria-hidden="true">🔎</span>
-        <input id="siteSearch" class="search-input" type="search" placeholder="Zoek een app of functie…" autocomplete="off" aria-label="Zoek een app of functie">
+        <input id="siteSearch" class="search-input" type="search" placeholder="Zoek een app of functie…" autocomplete="off" aria-label="Zoek een app of functie…" data-i18n-attr="placeholder:search;aria-label:search">
         <span class="kbd" aria-hidden="true">/</span>
       </label>
     </div>
-    <div class="chips" role="group" aria-label="Filter op categorie">
-        <button type="button" class="chip" data-filter="all" aria-pressed="true">Alles</button>
-        <button type="button" class="chip" data-filter="productiviteit" aria-pressed="false">Productiviteit</button>
-        <button type="button" class="chip" data-filter="tools" aria-pressed="false">Tools</button>
-        <button type="button" class="chip" data-filter="games" aria-pressed="false">Games</button>
-        <button type="button" class="chip" data-filter="weer" aria-pressed="false">Weer</button>
-        <button type="button" class="chip" data-filter="hardware" aria-pressed="false">Hardware</button>
-      </div>
+    <div class="chips" role="group" aria-label="Filter op categorie" data-i18n-attr="aria-label:filterBy">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="chipAll">Alles</button>
+        <button type="button" class="chip" data-filter="productiviteit" aria-pressed="false" data-i18n="chipProd">Productiviteit</button>
+        <button type="button" class="chip" data-filter="tools" aria-pressed="false" data-i18n="chipTools">Tools</button>
+        <button type="button" class="chip" data-filter="games" aria-pressed="false" data-i18n="chipGames">Games</button>
+        <button type="button" class="chip" data-filter="weer" aria-pressed="false" data-i18n="chipWeather">Weer</button>
+        <button type="button" class="chip" data-filter="hardware" aria-pressed="false" data-i18n="chipHardware">Hardware</button>
+    </div>
     <p id="resultsCount" class="results-count" aria-live="polite"></p>
 
     <main class="grid" id="siteGrid">
 
-      <!-- Ruben's Tools -->
-      <article class="card" data-category="tools" data-search="ruben's tools gereedschap toolkit hulpmiddelen converters timers stopwatch pomodoro wachtwoord valuta eenheden procenten rubens-tools">
+      <article class="card" data-category="tools" data-search="ruben's tools gereedschap toolkit hulpmiddelen converters timers stopwatch pomodoro wachtwoord valuta eenheden procenten password currency units percentages rubens-tools">
         <div class="card-header">
           <div class="icon" aria-hidden="true">⚡</div>
           <div>
             <h2>Ruben's Tools</h2>
-            <span class="card-tag">Gereedschapskist</span>
+            <span class="card-tag" data-i18n="tagTools">Gereedschapskist</span>
           </div>
         </div>
-        <p class="desc">Meer dan 25 handige hulpmiddelen en converters voor dagelijks gebruik.</p>
+        <p class="desc" data-i18n="dTools">Meer dan 25 handige hulpmiddelen en converters voor dagelijks gebruik.</p>
         <ul class="features-list">
-          <li>Timers, stopwatches en pomodoro</li>
-          <li>Wachtwoordgenerator en hasher</li>
-          <li>Valuta, eenheden en procenten</li>
+          <li data-i18n="bTools1">Timers, stopwatches en pomodoro</li>
+          <li data-i18n="bTools2">Wachtwoordgenerator en hasher</li>
+          <li data-i18n="bTools3">Valuta, eenheden en procenten</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-primary" href="https://rubenlovessheep-crypto.github.io/rubens-tools/">Open app</a>
-          <a class="btn btn-secondary" href="https://github.com/rubenlovessheep-crypto/tool-downloads/releases/download/Tag/Rubens_Tools_v3.html" download aria-label="Download Ruben's Tools als HTML-bestand">⬇ HTML</a>
+          <a class="btn btn-primary" href="https://rubenlovessheep-crypto.github.io/rubens-tools/" data-i18n="openApp">Open app</a>
+
+          <a class="btn btn-secondary" href="https://github.com/rubenlovessheep-crypto/tool-downloads/releases/download/Tag/Rubens_Tools_v3.html" download data-name="Ruben's Tools" data-i18n-attr="aria-label:dlAria" aria-label="Download Ruben's Tools als HTML-bestand">⬇ HTML</a>
         </div>
       </article>
 
-      <!-- Bloom Office -->
-      <article class="card" data-category="productiviteit" data-search="bloom office productiviteit documenten offline bloom-office">
+      <article class="card" data-category="productiviteit" data-search="bloom office productiviteit productivity documenten documents offline bloom-office">
         <div class="card-header">
           <div class="icon" aria-hidden="true">🌸</div>
           <div>
             <h2>Bloom Office</h2>
-            <span class="card-tag">Productiviteit</span>
+            <span class="card-tag" data-i18n="chipProd">Productiviteit</span>
           </div>
         </div>
-        <p class="desc">Mijn eigen moderne office-omgeving om prettig en snel aan je documenten te werken.</p>
+        <p class="desc" data-i18n="dBloom">Mijn eigen moderne office-omgeving om prettig en snel aan je documenten te werken.</p>
         <ul class="features-list">
-          <li>Strak en rustig design</li>
-          <li>Snelle start, ook offline</li>
-          <li>Geoptimaliseerd voor snelheid</li>
+          <li data-i18n="bBloom1">Strak en rustig design</li>
+          <li data-i18n="bBloom2">Snelle start, ook offline</li>
+          <li data-i18n="bBloom3">Geoptimaliseerd voor snelheid</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-primary" href="https://rubenlovessheep-crypto.github.io/bloom-office/">Open app</a>
-          <a class="btn btn-secondary" href="https://github.com/rubenlovessheep-crypto/tool-downloads/releases/download/Tag/office.html" download aria-label="Download Bloom Office als HTML-bestand">⬇ HTML</a>
+          <a class="btn btn-primary" href="https://rubenlovessheep-crypto.github.io/bloom-office/" data-i18n="openApp">Open app</a>
+
+          <a class="btn btn-secondary" href="https://github.com/rubenlovessheep-crypto/tool-downloads/releases/download/Tag/office.html" download data-name="Bloom Office" data-i18n-attr="aria-label:dlAria" aria-label="Download Bloom Office als HTML-bestand">⬇ HTML</a>
         </div>
       </article>
 
-      <!-- Pocket Arcade -->
-      <article class="card" data-category="games" data-search="pocket arcade games spelletjes browser mobiel laptop pocket-arcade">
+      <article class="card" data-category="games" data-search="pocket arcade games spelletjes browser mobiel mobile laptop pocket-arcade">
         <div class="card-header">
           <div class="icon" aria-hidden="true">🎮</div>
           <div>
             <h2>Pocket Arcade</h2>
-            <span class="card-tag">Games</span>
+            <span class="card-tag" data-i18n="chipGames">Games</span>
           </div>
         </div>
-        <p class="desc">Een verzameling leuke games die je direct speelt op je telefoon of laptop.</p>
+        <p class="desc" data-i18n="dArcade">Een verzameling leuke games die je direct speelt op je telefoon of laptop.</p>
         <ul class="features-list">
-          <li>Speel direct in je browser</li>
-          <li>Werkt op mobiel en laptop</li>
-          <li>Ook als HTML-download</li>
+          <li data-i18n="bArcade1">Speel direct in je browser</li>
+          <li data-i18n="works">Werkt op mobiel en laptop</li>
+          <li data-i18n="alsoDl">Ook als HTML-download</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-primary" href="https://rubenlovessheep-crypto.github.io/Pocket-Arcade/">Open app</a>
-          <a class="btn btn-secondary" href="https://github.com/rubenlovessheep-crypto/tool-downloads/releases/download/Tag/Pocket.Arcade.html" download aria-label="Download Pocket Arcade als HTML-bestand">⬇ HTML</a>
+          <a class="btn btn-primary" href="https://rubenlovessheep-crypto.github.io/Pocket-Arcade/" data-i18n="openApp">Open app</a>
+
+          <a class="btn btn-secondary" href="https://github.com/rubenlovessheep-crypto/tool-downloads/releases/download/Tag/Pocket.Arcade.html" download data-name="Pocket Arcade" data-i18n-attr="aria-label:dlAria" aria-label="Download Pocket Arcade als HTML-bestand">⬇ HTML</a>
         </div>
       </article>
 
-      <!-- Daily Desk -->
-      <article class="card" data-category="productiviteit" data-search="daily desk productiviteit planning dagelijkse werkplek daily-desk">
+      <article class="card" data-category="games" data-search="woordle woordspel word game raden guess dagelijks daily woord word nederlands dutch english engels wordle statistieken statistics streak">
+        <div class="card-header">
+          <div class="icon" aria-hidden="true">🔤</div>
+          <div>
+            <h2>Woordle <span class="new-badge" data-i18n="newBadge">Nieuw</span></h2>
+            <span class="card-tag" data-i18n="chipGames">Games</span>
+          </div>
+        </div>
+        <p class="desc" data-i18n="dWoordle">Raad het woord in het Nederlands of Engels en probeer elke dag het dagwoord.</p>
+        <ul class="features-list">
+          <li data-i18n="bWoordle1">Nederlands, Engels en een dagwoord</li>
+          <li data-i18n="bWoordle2">Statistieken en je reeks bijhouden</li>
+          <li data-i18n="bWoordle3">Deel je resultaat met vrienden</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://rubenlovessheep-crypto.github.io/Woordle/" data-i18n="openApp">Open app</a>
+
+          <a class="btn btn-secondary" href="https://github.com/rubenlovessheep-crypto/tool-downloads/releases/download/Tag/wordle.html" download data-name="Woordle" data-i18n-attr="aria-label:dlAria" aria-label="Download Woordle als HTML-bestand">⬇ HTML</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="productiviteit" data-search="daily desk productiviteit productivity planning planner dagelijkse daily werkplek workspace daily-desk">
         <div class="card-header">
           <div class="icon" aria-hidden="true">🗓️</div>
           <div>
-            <h2>Daily Desk <span class="new-badge">Nieuw</span></h2>
-            <span class="card-tag">Productiviteit</span>
+            <h2>Daily Desk <span class="new-badge" data-i18n="newBadge">Nieuw</span></h2>
+            <span class="card-tag" data-i18n="chipProd">Productiviteit</span>
           </div>
         </div>
-        <p class="desc">Een digitale werkplek met tools voor je dagelijkse planning.</p>
+        <p class="desc" data-i18n="dDaily">Een digitale werkplek met tools voor je dagelijkse planning.</p>
         <ul class="features-list">
-          <li>Handige tools voor elke dag</li>
-          <li>Werkt op mobiel en laptop</li>
-          <li>Ook als HTML-download</li>
+          <li data-i18n="bDaily1">Handige tools voor elke dag</li>
+          <li data-i18n="works">Werkt op mobiel en laptop</li>
+          <li data-i18n="alsoDl">Ook als HTML-download</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-primary" href="https://rubenlovessheep-crypto.github.io/daily-desk/">Open app</a>
-          <a class="btn btn-secondary" href="https://github.com/rubenlovessheep-crypto/tool-downloads/releases/download/Tag/daily-desk.html" download aria-label="Download Daily Desk als HTML-bestand">⬇ HTML</a>
+          <a class="btn btn-primary" href="https://rubenlovessheep-crypto.github.io/daily-desk/" data-i18n="openApp">Open app</a>
+
+          <a class="btn btn-secondary" href="https://github.com/rubenlovessheep-crypto/tool-downloads/releases/download/Tag/daily-desk.html" download data-name="Daily Desk" data-i18n-attr="aria-label:dlAria" aria-label="Download Daily Desk als HTML-bestand">⬇ HTML</a>
         </div>
       </article>
 
-      <!-- Skyline Weather -->
-      <article class="card" data-category="weer" data-search="skyline weather weer buien temperatuur voorspelling plaatsnaam skyline-weather">
+      <article class="card" data-category="weer" data-search="skyline weather weer weather buien rain temperatuur temperature voorspelling forecast plaatsnaam skyline-weather">
         <div class="card-header">
           <div class="icon" aria-hidden="true">⛅</div>
           <div>
             <h2>Skyline Weather</h2>
-            <span class="card-tag">Weer en buien</span>
+            <span class="card-tag" data-i18n="tagWeather">Weer en buien</span>
           </div>
         </div>
-        <p class="desc">Actuele weersverwachting, temperaturen en buienradar in een mooi ontworpen app.</p>
+        <p class="desc" data-i18n="dWeather">Actuele weersverwachting, temperaturen en buienradar in een mooi ontworpen app.</p>
         <ul class="features-list">
-          <li>Live temperatuur en gevoelstemperatuur</li>
-          <li>Voorspelling voor de komende dagen</li>
-          <li>Zoek snel op plaatsnaam</li>
+          <li data-i18n="bWeather1">Live temperatuur en gevoelstemperatuur</li>
+          <li data-i18n="bWeather2">Voorspelling voor de komende dagen</li>
+          <li data-i18n="bWeather3">Zoek snel op plaatsnaam</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-primary" href="https://rubenlovessheep-crypto.github.io/skyline-weather/">Open app</a>
-          <a class="btn btn-secondary" href="https://github.com/rubenlovessheep-crypto/tool-downloads/releases/download/Tag/weather.html" download aria-label="Download Skyline Weather als HTML-bestand">⬇ HTML</a>
+          <a class="btn btn-primary" href="https://rubenlovessheep-crypto.github.io/skyline-weather/" data-i18n="openApp">Open app</a>
+
+          <a class="btn btn-secondary" href="https://github.com/rubenlovessheep-crypto/tool-downloads/releases/download/Tag/weather.html" download data-name="Skyline Weather" data-i18n-attr="aria-label:dlAria" aria-label="Download Skyline Weather als HTML-bestand">⬇ HTML</a>
         </div>
       </article>
 
-      <!-- SheepOS (uitgelicht) -->
-      <article class="card featured" data-category="hardware games" data-search="sheepos sheep os m5stack cardputer cardputer-adv firmware arduino games snake pong tetris sheep runner wool farm notepad ir remote wifi klok tools flashcards morse habits wifi scanner ns departures ble clicker achievements">
+      <article class="card featured" data-category="hardware games" data-search="sheepos sheep os m5stack cardputer cardputer-adv firmware arduino games snake pong tetris sheep runner wool farm notepad ir remote wifi klok clock tools flashcards morse habits wifi scanner ns departures ble clicker achievements">
         <div class="card-header">
           <div class="icon" aria-hidden="true">🐑</div>
           <div>
             <h2>SheepOS</h2>
-            <span class="card-tag">Firmware voor de M5Stack Cardputer</span>
+            <span class="card-tag" data-i18n="tagOS">Firmware voor de M5Stack Cardputer</span>
           </div>
         </div>
-        <p class="desc">Een veelzijdig systeem voor de M5Stack Cardputer en Cardputer-Adv, met games, handige tools en apparaatfuncties.</p>
+        <p class="desc" data-i18n="dOS">Een veelzijdig systeem voor de M5Stack Cardputer en Cardputer-Adv, met games, handige tools en apparaatfuncties.</p>
         <ul class="features-list">
-          <li>Games zoals Snake, Tetris, Sheep Runner en Wool Farm</li>
-          <li>Notities, IR-afstandsbediening, Wi‑Fi en klok</li>
-          <li>Flashcards, morse, gewoontes en meer</li>
+          <li data-i18n="bOS1">Games zoals Snake, Tetris, Sheep Runner en Wool Farm</li>
+          <li data-i18n="bOS2">Notities, IR-afstandsbediening, Wi‑Fi en klok</li>
+          <li data-i18n="bOS3">Flashcards, morse, gewoontes en meer</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-primary" href="https://rubenlovessheep-crypto.github.io/Sheepos/" target="_blank" rel="noopener">Open SheepOS-site<span class="visually-hidden"> (opent in nieuw tabblad)</span></a>
-          <a class="btn btn-secondary" href="https://rubenlovessheep-crypto.github.io/Sheepos/download" target="_blank" rel="noopener">⬇ Download SheepOS<span class="visually-hidden"> (opent in nieuw tabblad)</span></a>
+          <a class="btn btn-primary" href="https://rubenlovessheep-crypto.github.io/Sheepos/" target="_blank" rel="noopener"><span data-i18n="openOS">Open SheepOS-site</span><span class="visually-hidden" data-i18n="newTab"> (opent in nieuw tabblad)</span></a>
+          <a class="btn btn-secondary" href="https://rubenlovessheep-crypto.github.io/Sheepos/downloads.html" target="_blank" rel="noopener"><span data-i18n="dlOS">⬇ Download SheepOS</span><span class="visually-hidden" data-i18n="newTab"> (opent in nieuw tabblad)</span></a>
         </div>
       </article>
 
     </main>
 
+    <section id="soonSection" aria-labelledby="soonTitle">
+      <h2 id="soonTitle" class="section-title" data-i18n="soonTitle">Binnenkort</h2>
+      <p class="section-sub" data-i18n="soonSub">Hier werk ik aan. Kom later nog eens terug.</p>
+      <div class="grid" id="soonGrid">
+
+      <article class="card soon" data-category="hardware" data-search="sheep flasher flashen flash installeren install cardputer usb firmware sheepos binnenkort coming soon">
+        <div class="card-header">
+          <div class="icon" aria-hidden="true">🔌</div>
+          <div>
+            <h2>Sheep Flasher <span class="soon-badge" data-i18n="soonBadge">Binnenkort</span></h2>
+            <span class="card-tag" data-i18n="chipHardware">Hardware</span>
+          </div>
+        </div>
+        <p class="desc" data-i18n="dFlasher">Installeer SheepOS op je Cardputer rechtstreeks vanuit je browser, zonder Arduino IDE.</p>
+        <ul class="features-list">
+          <li data-i18n="bFlasher1">Flashen via USB in een paar klikken</li>
+          <li data-i18n="bFlasher2">Niets om te installeren</li>
+        </ul>
+        <div class="actions">
+          <span class="btn btn-disabled" aria-disabled="true" data-i18n="soonBtn">Binnenkort beschikbaar</span>
+        </div>
+      </article>
+
+      <article class="card soon" data-category="hardware" data-search="sheep launcher sheeplauncher m5launcher launcher ota update updates wifi draadloos wireless bin ino.bin installeren starten run install cardputer firmware binnenkort coming soon">
+        <div class="card-header">
+          <div class="icon" aria-hidden="true">🚀</div>
+          <div>
+            <h2>Sheep Launcher <span class="soon-badge" data-i18n="soonBadge">Binnenkort</span></h2>
+            <span class="card-tag" data-i18n="tagCardFw">Firmware voor de Cardputer</span>
+          </div>
+        </div>
+        <p class="desc" data-i18n="dLauncher">Een launcher voor de Cardputer die .bin- en .ino.bin-bestanden installeert en start, zoals M5Launcher.</p>
+        <ul class="features-list">
+          <li data-i18n="bLauncher1">Installeert .bin- en .ino.bin-bestanden</li>
+          <li data-i18n="bLauncher2">Start je eigen apps zonder opnieuw te flashen</li>
+          <li data-i18n="bLauncher3">OTA-updates: werk de launcher draadloos bij via Wi‑Fi</li>
+        </ul>
+        <div class="actions">
+          <span class="btn btn-disabled" aria-disabled="true" data-i18n="soonBtn">Binnenkort beschikbaar</span>
+        </div>
+      </article>
+
+      <article class="card soon" data-category="hardware tools" data-search="sprite studio pixel art editor tekenen draw pictogrammen icons cardputer arduino binnenkort coming soon">
+        <div class="card-header">
+          <div class="icon" aria-hidden="true">🎨</div>
+          <div>
+            <h2>Sprite Studio <span class="soon-badge" data-i18n="soonBadge">Binnenkort</span></h2>
+            <span class="card-tag" data-i18n="tagCardTools">Tools voor Cardputer</span>
+          </div>
+        </div>
+        <p class="desc" data-i18n="dSprite">Een pixel-art editor voor sprites en pictogrammen voor je Cardputer-projecten.</p>
+        <ul class="features-list">
+          <li data-i18n="bSprite1">Tekenen en exporteren als Arduino-code</li>
+          <li data-i18n="works">Werkt op mobiel en laptop</li>
+        </ul>
+        <div class="actions">
+          <span class="btn btn-disabled" aria-disabled="true" data-i18n="soonBtn">Binnenkort beschikbaar</span>
+        </div>
+      </article>
+
+      <article class="card soon" data-category="productiviteit" data-search="study sheep flashcards leren herhalen studeren study repetition binnenkort coming soon">
+        <div class="card-header">
+          <div class="icon" aria-hidden="true">📚</div>
+          <div>
+            <h2>Study Sheep <span class="soon-badge" data-i18n="soonBadge">Binnenkort</span></h2>
+            <span class="card-tag" data-i18n="chipProd">Productiviteit</span>
+          </div>
+        </div>
+        <p class="desc" data-i18n="dStudy">Flashcards die slimmer herhalen: kaarten die je fout had, komen sneller terug.</p>
+        <ul class="features-list">
+          <li data-i18n="bStudy1">Slim herhalen</li>
+          <li data-i18n="bStudy2">Werkt offline</li>
+          <li data-i18n="bStudy3">Kaarten exporteren en importeren</li>
+        </ul>
+        <div class="actions">
+          <span class="btn btn-disabled" aria-disabled="true" data-i18n="soonBtn">Binnenkort beschikbaar</span>
+        </div>
+      </article>
+
+      <article class="card soon" data-category="productiviteit" data-search="sheep wallet budget uitgaven expenses geld money financien finance binnenkort coming soon">
+        <div class="card-header">
+          <div class="icon" aria-hidden="true">👛</div>
+          <div>
+            <h2>Sheep Wallet <span class="soon-badge" data-i18n="soonBadge">Binnenkort</span></h2>
+            <span class="card-tag" data-i18n="chipProd">Productiviteit</span>
+          </div>
+        </div>
+        <p class="desc" data-i18n="dWallet">Een simpel budget- en uitgavenoverzicht dat alleen in je eigen browser draait.</p>
+        <ul class="features-list">
+          <li data-i18n="bWallet1">Maandoverzicht met grafieken</li>
+          <li data-i18n="bWallet2">Je gegevens blijven op je apparaat</li>
+        </ul>
+        <div class="actions">
+          <span class="btn btn-disabled" aria-disabled="true" data-i18n="soonBtn">Binnenkort beschikbaar</span>
+        </div>
+      </article>
+      </div>
+    </section>
+
     <div id="emptyState" class="empty-state" role="status">
-      <p>Geen apps gevonden voor deze zoekopdracht.</p>
-      <button type="button" class="btn btn-secondary" id="resetBtn">Wis zoekopdracht en filter</button>
+      <p data-i18n="empty">Geen apps gevonden voor deze zoekopdracht.</p>
+      <button type="button" class="btn btn-secondary" id="resetBtn" data-i18n="reset">Wis zoekopdracht en filter</button>
     </div>
 
-    <footer>
-      Gemaakt door Ruben Sheep 🐑. Meer projecten staan op
-      <a href="https://github.com/rubenlovessheep-crypto" target="_blank" rel="noopener">GitHub</a>.
-    </footer>
+    <footer data-i18n="footer">Gemaakt door Ruben Sheep 🐑. Meer projecten staan op <a href="https://github.com/rubenlovessheep-crypto" target="_blank" rel="noopener">GitHub</a>.</footer>
   </div>
 
-  <!-- Info -->
   <dialog id="infoModal" aria-labelledby="infoTitle">
     <div class="modal-inner">
       <div class="modal-header">
-        <h3 id="infoTitle">Over deze startpagina</h3>
-        <button class="close-btn" type="button" aria-label="Sluiten" data-close>×</button>
+        <h3 id="infoTitle" data-i18n="infoTitle">Over deze startpagina</h3>
+        <button class="close-btn" type="button" aria-label="Sluiten" data-i18n-attr="aria-label:close" data-close>×</button>
       </div>
       <div class="modal-body">
-        <p>Hallo! Ik ben Ruben en ik maak web apps. Deze startpagina brengt al mijn projecten samen: Ruben's Tools, Bloom Office, Pocket Arcade, Daily Desk, Skyline Weather en SheepOS.</p>
-        <p>Alles is snel en zonder poespas. Gebruik de zoekbalk of de filters om te vinden wat je zoekt. Tip: druk op <strong>/</strong> om direct te zoeken.</p>
+        <p data-i18n="info1">Hallo! Ik ben Ruben en ik maak web apps. Deze startpagina brengt al mijn projecten samen: Ruben's Tools, Bloom Office, Pocket Arcade, Daily Desk, Skyline Weather, Woordle en SheepOS.</p>
+        <p data-i18n="info2">Alles is snel en zonder poespas. Gebruik de zoekbalk of de filters om te vinden wat je zoekt. Tip: druk op <strong>/</strong> om direct te zoeken.</p>
       </div>
     </div>
   </dialog>
 
-  <!-- Patch notes -->
   <dialog id="patchModal" aria-labelledby="patchTitle">
     <div class="modal-inner">
       <div class="modal-header">
-        <h3 id="patchTitle">Patch notes</h3>
-        <button class="close-btn" type="button" aria-label="Sluiten" data-close>×</button>
+        <h3 id="patchTitle" data-i18n="patchTitle">Patch notes</h3>
+        <button class="close-btn" type="button" aria-label="Sluiten" data-i18n-attr="aria-label:close" data-close>×</button>
       </div>
       <div class="modal-body">
         <ul>
-          <li><strong>v2.1 (december 2026):</strong> Groen ontwerp (#38a957), SheepOS-kaart in opvallend groen en betere ondersteuning voor telefoons: veegbare filters, een zoekbalk die in beeld blijft, grotere knoppen en pop-ups als blad onderaan.</li>
-          <li><strong>v2.0 (december 2026):</strong> Nieuw ontwerp met licht en donker thema, categoriefilters, sneltoets <strong>/</strong> om te zoeken, klikbare kaarten en betere toegankelijkheid. SheepOS is nu uitgelicht.</li>
-          <li><strong>v1.5 (november 2026):</strong> Daily Desk toegevoegd, met een link naar de app en een HTML-download.</li>
-          <li><strong>v1.4 (november 2026):</strong> Pocket Arcade toegevoegd, met een link naar de app en een HTML-download.</li>
-          <li><strong>v1.3 (november 2026):</strong> Downloadknoppen voor de eerste drie apps toegevoegd.</li>
-          <li><strong>v1.2 (november 2026):</strong> Uitgebreide info-blokken en feature-lijstjes toegevoegd.</li>
-          <li><strong>v1.1 (november 2026):</strong> Groen thema en de Info- en Patch notes-pop-ups toegevoegd.</li>
-          <li><strong>v1.0 (november 2026):</strong> Eerste release van de startpagina.</li>
+          <li data-i18n="p25"><strong>v2.5 (december 2026):</strong> Woordle is online en staat nu bij de apps, met Nederlands, Engels en een dagwoord, plus een HTML-download.</li>
+          <li data-i18n="p24"><strong>v2.4 (december 2026):</strong> OTA-updates toegevoegd aan de beschrijving van Sheep Launcher en subtiele animaties: zachte kaartreveal, hover-effecten, vloeiende pop-ups en een soepele themawissel.</li>
+          <li data-i18n="p23"><strong>v2.3 (december 2026):</strong> Sheep Launcher toegevoegd bij Binnenkort, de pagina is nu in het Nederlands en Engels te gebruiken en het thema kan automatisch meewisselen met je apparaat.</li>
+          <li data-i18n="p22"><strong>v2.2 (december 2026):</strong> Nieuw logo en een Binnenkort-sectie met Sheep Flasher, Sprite Studio, Study Sheep, Sheep Wallet en Woordle.</li>
+          <li data-i18n="p21"><strong>v2.1 (december 2026):</strong> Groen ontwerp (#38a957), SheepOS-kaart in opvallend groen en betere ondersteuning voor telefoons: veegbare filters, een zoekbalk die in beeld blijft, grotere knoppen en pop-ups als blad onderaan.</li>
+          <li data-i18n="p20"><strong>v2.0 (december 2026):</strong> Nieuw ontwerp met licht en donker thema, categoriefilters, sneltoets <strong>/</strong> om te zoeken, klikbare kaarten en betere toegankelijkheid. SheepOS is nu uitgelicht.</li>
+          <li data-i18n="p15"><strong>v1.5 (november 2026):</strong> Daily Desk toegevoegd, met een link naar de app en een HTML-download.</li>
+          <li data-i18n="p14"><strong>v1.4 (november 2026):</strong> Pocket Arcade toegevoegd, met een link naar de app en een HTML-download.</li>
+          <li data-i18n="p13"><strong>v1.3 (november 2026):</strong> Downloadknoppen voor de eerste drie apps toegevoegd.</li>
+          <li data-i18n="p12"><strong>v1.2 (november 2026):</strong> Uitgebreide info-blokken en feature-lijstjes toegevoegd.</li>
+          <li data-i18n="p11"><strong>v1.1 (november 2026):</strong> Groen thema en de Info- en Patch notes-pop-ups toegevoegd.</li>
+          <li data-i18n="p10"><strong>v1.0 (november 2026):</strong> Eerste release van de startpagina.</li>
         </ul>
       </div>
     </div>
   </dialog>
 
-  <style>
-    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  </style>
-
   <script>
     (function () {
+      var I18N = {"chipAll": {"nl": "Alles", "en": "All"}, "chipProd": {"nl": "Productiviteit", "en": "Productivity"}, "chipTools": {"nl": "Tools", "en": "Tools"}, "chipGames": {"nl": "Games", "en": "Games"}, "chipWeather": {"nl": "Weer", "en": "Weather"}, "chipHardware": {"nl": "Hardware", "en": "Hardware"}, "works": {"nl": "Werkt op mobiel en laptop", "en": "Works on mobile and laptop"}, "alsoDl": {"nl": "Ook als HTML-download", "en": "Also as an HTML download"}, "openApp": {"nl": "Open app", "en": "Open app"}, "dlAria": {"nl": "Download {name} als HTML-bestand", "en": "Download {name} as an HTML file"}, "newTab": {"nl": " (opent in nieuw tabblad)", "en": " (opens in a new tab)"}, "soonBadge": {"nl": "Binnenkort", "en": "Coming soon"}, "soonBtn": {"nl": "Binnenkort beschikbaar", "en": "Coming soon"}, "close": {"nl": "Sluiten", "en": "Close"}, "newBadge": {"nl": "Nieuw", "en": "New"}, "tagTools": {"nl": "Gereedschapskist", "en": "Toolbox"}, "dTools": {"nl": "Meer dan 25 handige hulpmiddelen en converters voor dagelijks gebruik.", "en": "More than 25 handy tools and converters for everyday use."}, "bTools1": {"nl": "Timers, stopwatches en pomodoro", "en": "Timers, stopwatches and pomodoro"}, "bTools2": {"nl": "Wachtwoordgenerator en hasher", "en": "Password generator and hasher"}, "bTools3": {"nl": "Valuta, eenheden en procenten", "en": "Currency, units and percentages"}, "dBloom": {"nl": "Mijn eigen moderne office-omgeving om prettig en snel aan je documenten te werken.", "en": "My own modern office suite for working on your documents comfortably and quickly."}, "bBloom1": {"nl": "Strak en rustig design", "en": "Clean, calm design"}, "bBloom2": {"nl": "Snelle start, ook offline", "en": "Fast start, also offline"}, "bBloom3": {"nl": "Geoptimaliseerd voor snelheid", "en": "Optimized for speed"}, "dArcade": {"nl": "Een verzameling leuke games die je direct speelt op je telefoon of laptop.", "en": "A collection of fun games you can play right away on your phone or laptop."}, "bArcade1": {"nl": "Speel direct in je browser", "en": "Play right in your browser"}, "dDaily": {"nl": "Een digitale werkplek met tools voor je dagelijkse planning.", "en": "A digital workspace with tools for your daily planning."}, "bDaily1": {"nl": "Handige tools voor elke dag", "en": "Handy tools for every day"}, "tagWeather": {"nl": "Weer en buien", "en": "Weather and rain"}, "dWeather": {"nl": "Actuele weersverwachting, temperaturen en buienradar in een mooi ontworpen app.", "en": "Current forecasts, temperatures and rain radar in a beautifully designed app."}, "bWeather1": {"nl": "Live temperatuur en gevoelstemperatuur", "en": "Live temperature and feels-like temperature"}, "bWeather2": {"nl": "Voorspelling voor de komende dagen", "en": "Forecast for the coming days"}, "bWeather3": {"nl": "Zoek snel op plaatsnaam", "en": "Quickly search by place name"}, "tagOS": {"nl": "Firmware voor de M5Stack Cardputer", "en": "Firmware for the M5Stack Cardputer"}, "dOS": {"nl": "Een veelzijdig systeem voor de M5Stack Cardputer en Cardputer-Adv, met games, handige tools en apparaatfuncties.", "en": "A versatile system for the M5Stack Cardputer and Cardputer-Adv, with games, handy tools and device features."}, "bOS1": {"nl": "Games zoals Snake, Tetris, Sheep Runner en Wool Farm", "en": "Games like Snake, Tetris, Sheep Runner and Wool Farm"}, "bOS2": {"nl": "Notities, IR-afstandsbediening, Wi‑Fi en klok", "en": "Notes, IR remote, Wi‑Fi and clock"}, "bOS3": {"nl": "Flashcards, morse, gewoontes en meer", "en": "Flashcards, morse, habits and more"}, "openOS": {"nl": "Open SheepOS-site", "en": "Open the SheepOS site"}, "dlOS": {"nl": "⬇ Download SheepOS", "en": "⬇ Download SheepOS"}, "dWoordle": {"nl": "Raad het woord in het Nederlands of Engels en probeer elke dag het dagwoord.", "en": "Guess the word in Dutch or English and try the word of the day every day."}, "bWoordle1": {"nl": "Nederlands, Engels en een dagwoord", "en": "Dutch, English and a daily word"}, "bWoordle2": {"nl": "Statistieken en je reeks bijhouden", "en": "Track your statistics and streak"}, "bWoordle3": {"nl": "Deel je resultaat met vrienden", "en": "Share your result with friends"}, "tagCardFw": {"nl": "Firmware voor de Cardputer", "en": "Firmware for the Cardputer"}, "tagCardTools": {"nl": "Tools voor Cardputer", "en": "Tools for the Cardputer"}, "dFlasher": {"nl": "Installeer SheepOS op je Cardputer rechtstreeks vanuit je browser, zonder Arduino IDE.", "en": "Install SheepOS on your Cardputer straight from your browser, no Arduino IDE needed."}, "bFlasher1": {"nl": "Flashen via USB in een paar klikken", "en": "Flash over USB in a few clicks"}, "bFlasher2": {"nl": "Niets om te installeren", "en": "Nothing to install"}, "dLauncher": {"nl": "Een launcher voor de Cardputer die .bin- en .ino.bin-bestanden installeert en start, zoals M5Launcher.", "en": "A launcher for the Cardputer that installs and runs .bin and .ino.bin files, like M5Launcher."}, "bLauncher1": {"nl": "Installeert .bin- en .ino.bin-bestanden", "en": "Installs .bin and .ino.bin files"}, "bLauncher2": {"nl": "Start je eigen apps zonder opnieuw te flashen", "en": "Run your own apps without reflashing"}, "bLauncher3": {"nl": "OTA-updates: werk de launcher draadloos bij via Wi‑Fi", "en": "OTA updates: update the launcher wirelessly over Wi‑Fi"}, "dSprite": {"nl": "Een pixel-art editor voor sprites en pictogrammen voor je Cardputer-projecten.", "en": "A pixel-art editor for sprites and icons for your Cardputer projects."}, "bSprite1": {"nl": "Tekenen en exporteren als Arduino-code", "en": "Draw and export as Arduino code"}, "dStudy": {"nl": "Flashcards die slimmer herhalen: kaarten die je fout had, komen sneller terug.", "en": "Flashcards with smarter repetition: cards you got wrong come back sooner."}, "bStudy1": {"nl": "Slim herhalen", "en": "Smart repetition"}, "bStudy2": {"nl": "Werkt offline", "en": "Works offline"}, "bStudy3": {"nl": "Kaarten exporteren en importeren", "en": "Export and import cards"}, "dWallet": {"nl": "Een simpel budget- en uitgavenoverzicht dat alleen in je eigen browser draait.", "en": "A simple budget and expense overview that runs only in your own browser."}, "bWallet1": {"nl": "Maandoverzicht met grafieken", "en": "Monthly overview with charts"}, "bWallet2": {"nl": "Je gegevens blijven op je apparaat", "en": "Your data stays on your device"}, "skip": {"nl": "Ga naar de apps", "en": "Skip to the apps"}, "h1": {"nl": "Hallo, ik ben Ruben!", "en": "Hi, I'm Ruben!"}, "intro": {"nl": "Hier staan al mijn web apps, tools en games bij elkaar. Alles werkt op je telefoon en laptop, en veel apps kun je ook downloaden om offline te gebruiken.", "en": "All my web apps, tools and games in one place. Everything works on your phone and laptop, and many apps can also be downloaded for offline use."}, "search": {"nl": "Zoek een app of functie…", "en": "Search for an app or feature…"}, "filterBy": {"nl": "Filter op categorie", "en": "Filter by category"}, "soonTitle": {"nl": "Binnenkort", "en": "Coming soon"}, "soonSub": {"nl": "Hier werk ik aan. Kom later nog eens terug.", "en": "Here's what I'm working on. Check back later."}, "empty": {"nl": "Geen apps gevonden voor deze zoekopdracht.", "en": "No apps found for this search."}, "reset": {"nl": "Wis zoekopdracht en filter", "en": "Clear search and filter"}, "footer": {"nl": "Gemaakt door Ruben Sheep 🐑. Meer projecten staan op <a href=\"https://github.com/rubenlovessheep-crypto\" target=\"_blank\" rel=\"noopener\">GitHub</a>.", "en": "Made by Ruben Sheep 🐑. More projects are on <a href=\"https://github.com/rubenlovessheep-crypto\" target=\"_blank\" rel=\"noopener\">GitHub</a>."}, "metaDesc": {"nl": "Ontdek de web apps, handige tools, games en SheepOS-projecten van Ruben Sheep. Vind snel de site die je zoekt.", "en": "Discover the web apps, handy tools, games and SheepOS projects by Ruben Sheep. Quickly find the site you are looking for."}, "info": {"nl": "Info", "en": "Info"}, "patch": {"nl": "Patch notes", "en": "Patch notes"}, "infoTitle": {"nl": "Over deze startpagina", "en": "About this start page"}, "info1": {"nl": "Hallo! Ik ben Ruben en ik maak web apps. Deze startpagina brengt al mijn projecten samen: Ruben's Tools, Bloom Office, Pocket Arcade, Daily Desk, Skyline Weather, Woordle en SheepOS.", "en": "Hi! I'm Ruben and I make web apps. This start page brings all my projects together: Ruben's Tools, Bloom Office, Pocket Arcade, Daily Desk, Skyline Weather, Woordle and SheepOS."}, "info2": {"nl": "Alles is snel en zonder poespas. Gebruik de zoekbalk of de filters om te vinden wat je zoekt. Tip: druk op <strong>/</strong> om direct te zoeken.", "en": "Everything is fast and no-nonsense. Use the search bar or the filters to find what you are looking for. Tip: press <strong>/</strong> to search right away."}, "patchTitle": {"nl": "Patch notes", "en": "Patch notes"}, "p25": {"nl": "<strong>v2.5 (december 2026):</strong> Woordle is online en staat nu bij de apps, met Nederlands, Engels en een dagwoord, plus een HTML-download.", "en": "<strong>v2.5 (December 2026):</strong> Woordle is online and now sits with the apps, with Dutch, English and a daily word, plus an HTML download."}, "p24": {"nl": "<strong>v2.4 (december 2026):</strong> OTA-updates toegevoegd aan de beschrijving van Sheep Launcher en subtiele animaties: zachte kaartreveal, hover-effecten, vloeiende pop-ups en een soepele themawissel.", "en": "<strong>v2.4 (December 2026):</strong> OTA updates added to the Sheep Launcher description, plus subtle animations: soft card reveals, hover effects, smooth pop-ups and a smooth theme change."}, "p23": {"nl": "<strong>v2.3 (december 2026):</strong> Sheep Launcher toegevoegd bij Binnenkort, de pagina is nu in het Nederlands en Engels te gebruiken en het thema kan automatisch meewisselen met je apparaat.", "en": "<strong>v2.3 (December 2026):</strong> Sheep Launcher added to Coming soon, the page is now available in Dutch and English, and the theme can follow your device automatically."}, "p22": {"nl": "<strong>v2.2 (december 2026):</strong> Nieuw logo en een Binnenkort-sectie met Sheep Flasher, Sprite Studio, Study Sheep, Sheep Wallet en Woordle.", "en": "<strong>v2.2 (December 2026):</strong> New logo and a Coming soon section with Sheep Flasher, Sprite Studio, Study Sheep, Sheep Wallet and Woordle."}, "p21": {"nl": "<strong>v2.1 (december 2026):</strong> Groen ontwerp (#38a957), SheepOS-kaart in opvallend groen en betere ondersteuning voor telefoons: veegbare filters, een zoekbalk die in beeld blijft, grotere knoppen en pop-ups als blad onderaan.", "en": "<strong>v2.1 (December 2026):</strong> Green design (#38a957), an eye-catching green SheepOS card and better phone support: swipeable filters, a search bar that stays in view, larger buttons and pop-ups as bottom sheets."}, "p20": {"nl": "<strong>v2.0 (december 2026):</strong> Nieuw ontwerp met licht en donker thema, categoriefilters, sneltoets <strong>/</strong> om te zoeken, klikbare kaarten en betere toegankelijkheid. SheepOS is nu uitgelicht.", "en": "<strong>v2.0 (December 2026):</strong> New design with light and dark theme, category filters, the <strong>/</strong> shortcut to search, clickable cards and better accessibility. SheepOS is now featured."}, "p15": {"nl": "<strong>v1.5 (november 2026):</strong> Daily Desk toegevoegd, met een link naar de app en een HTML-download.", "en": "<strong>v1.5 (November 2026):</strong> Daily Desk added, with a link to the app and an HTML download."}, "p14": {"nl": "<strong>v1.4 (november 2026):</strong> Pocket Arcade toegevoegd, met een link naar de app en een HTML-download.", "en": "<strong>v1.4 (November 2026):</strong> Pocket Arcade added, with a link to the app and an HTML download."}, "p13": {"nl": "<strong>v1.3 (november 2026):</strong> Downloadknoppen voor de eerste drie apps toegevoegd.", "en": "<strong>v1.3 (November 2026):</strong> Download buttons added for the first three apps."}, "p12": {"nl": "<strong>v1.2 (november 2026):</strong> Uitgebreide info-blokken en feature-lijstjes toegevoegd.", "en": "<strong>v1.2 (November 2026):</strong> Extended info blocks and feature lists added."}, "p11": {"nl": "<strong>v1.1 (november 2026):</strong> Groen thema en de Info- en Patch notes-pop-ups toegevoegd.", "en": "<strong>v1.1 (November 2026):</strong> Green theme and the Info and Patch notes pop-ups added."}, "p10": {"nl": "<strong>v1.0 (november 2026):</strong> Eerste release van de startpagina.", "en": "<strong>v1.0 (November 2026):</strong> First release of the start page."}, "langLabel": {"nl": "EN", "en": "NL"}, "langAria": {"nl": "Switch to English", "en": "Wissel naar Nederlands"}, "thAuto": {"nl": "Auto", "en": "Auto"}, "thLight": {"nl": "Licht", "en": "Light"}, "thDark": {"nl": "Donker", "en": "Dark"}, "thAria": {"nl": "Thema: {mode}. Klik om te wisselen.", "en": "Theme: {mode}. Click to change."}, "cntLive": {"nl": "{live} apps, {soon} binnenkort", "en": "{live} apps, {soon} coming soon"}, "cntFilt": {"nl": "{v} van {n} gevonden", "en": "{v} of {n} found"}};
+      var root = document.documentElement;
+      var lang = root.lang === 'en' ? 'en' : 'nl';
+      function t(key, vars) {
+        var e = I18N[key]; var s = e ? e[lang] : key;
+        if (vars) for (var v in vars) s = s.replace('{' + v + '}', vars[v]);
+        return s;
+      }
+
+      /* ---------- Zoeken & filters ---------- */
       var search = document.getElementById('siteSearch');
-      var cards = Array.prototype.slice.call(document.querySelectorAll('#siteGrid .card'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.grid .card'));
+      var liveTotal = cards.filter(function (c) { return !c.classList.contains('soon'); }).length;
+      var soonSection = document.getElementById('soonSection');
       var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
       var count = document.getElementById('resultsCount');
       var empty = document.getElementById('emptyState');
       var activeFilter = 'all';
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var io = null;
+
+      function endAnim(card) {
+        card.addEventListener('animationend', function h(e) {
+          if (e.target !== card) return;
+          card.classList.remove('in', 'pop'); card.style.removeProperty('--d');
+          card.removeEventListener('animationend', h);
+        });
+      }
+      function reveal(card, delay) {
+        card.style.setProperty('--d', delay + 'ms');
+        card.classList.remove('pre'); card.classList.add('in'); endAnim(card);
+      }
+      function pop(card) {
+        if (io) io.unobserve(card);
+        card.classList.remove('pre', 'in'); void card.offsetWidth;
+        card.classList.add('pop'); endAnim(card);
+      }
 
       function apply() {
-        var q = search.value.trim().toLocaleLowerCase('nl');
-        var visible = 0;
+        var q = search.value.trim().toLocaleLowerCase(lang);
+        var visible = 0, soonVisible = 0;
         cards.forEach(function (card) {
           var cats = (card.dataset.category || '').split(' ');
-          var text = ((card.dataset.search || '') + ' ' + card.textContent).toLocaleLowerCase('nl');
+          var text = ((card.dataset.search || '') + ' ' + card.textContent).toLocaleLowerCase(lang);
           var ok = (activeFilter === 'all' || cats.indexOf(activeFilter) !== -1) && text.indexOf(q) !== -1;
+          var wasHidden = card.hidden;
           card.hidden = !ok;
-          if (ok) visible++;
+          if (!reduce && wasHidden && ok) pop(card);
+          if (ok) { visible++; if (card.classList.contains('soon')) soonVisible++; }
         });
         var filtered = q || activeFilter !== 'all';
-        count.textContent = filtered ? visible + ' van ' + cards.length + ' apps' : cards.length + ' apps';
+        count.textContent = filtered
+          ? t('cntFilt', { v: visible, n: cards.length })
+          : t('cntLive', { live: liveTotal, soon: cards.length - liveTotal });
+        soonSection.hidden = soonVisible === 0;
         empty.classList.toggle('show', visible === 0);
+      }
+
+      if (!reduce && 'IntersectionObserver' in window) {
+        io = new IntersectionObserver(function (entries) {
+          var n = 0;
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { io.unobserve(en.target); reveal(en.target, Math.min(n++, 5) * 70); }
+          });
+        }, { threshold: 0.12 });
+        cards.forEach(function (c) {
+          if (c.getBoundingClientRect().top > window.innerHeight) c.classList.add('pre');
+          io.observe(c);
+        });
       }
 
       chips.forEach(function (chip) {
@@ -604,31 +829,24 @@
           apply();
         });
       });
-
       search.addEventListener('input', apply);
-
       document.getElementById('resetBtn').addEventListener('click', function () {
-        search.value = '';
-        activeFilter = 'all';
+        search.value = ''; activeFilter = 'all';
         chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.filter === 'all')); });
-        apply();
-        search.focus();
+        apply(); search.focus();
       });
 
-      /* Sneltoets: / om te zoeken, Escape om te wissen */
       document.addEventListener('keydown', function (e) {
         var tag = (document.activeElement && document.activeElement.tagName) || '';
         if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && tag !== 'INPUT' && tag !== 'TEXTAREA') {
-          e.preventDefault();
-          search.focus();
-          search.select();
+          e.preventDefault(); search.focus(); search.select();
         }
       });
       search.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && search.value) { search.value = ''; apply(); }
       });
 
-      /* Dialogs: openen, sluiten, klik op achtergrond */
+      /* ---------- Dialogs ---------- */
       document.querySelectorAll('[data-open]').forEach(function (btn) {
         btn.addEventListener('click', function () { document.getElementById(btn.dataset.open).showModal(); });
       });
@@ -637,25 +855,56 @@
         d.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { d.close(); }); });
       });
 
-      /* Thema wisselen */
-      var root = document.documentElement;
+      /* ---------- Thema: auto, licht, donker ---------- */
       var meta = document.querySelector('meta[name="theme-color"]');
-      function isLight() {
-        var t = root.dataset.theme;
-        if (t === 'light') return true;
-        if (t === 'dark') return false;
-        return window.matchMedia('(prefers-color-scheme: light)').matches;
+      var mq = window.matchMedia('(prefers-color-scheme: light)');
+      var themeBtn = document.getElementById('themeBtn');
+      var MODES = ['auto', 'light', 'dark'];
+      var ICONS = { auto: '🌗', light: '☀️', dark: '🌙' };
+      var LABELS = { auto: 'thAuto', light: 'thLight', dark: 'thDark' };
+      function mode() { var m = root.dataset.theme; return MODES.indexOf(m) === -1 ? 'auto' : m; }
+      function isLight() { var m = mode(); return m === 'light' || (m === 'auto' && mq.matches); }
+      function syncTheme() {
+        var m = mode();
+        meta.setAttribute('content', isLight() ? '#f2f8f4' : '#0b130e');
+        document.getElementById('themeIcon').textContent = ICONS[m];
+        document.getElementById('themeLabel').textContent = t(LABELS[m]);
+        themeBtn.setAttribute('aria-label', t('thAria', { mode: t(LABELS[m]).toLocaleLowerCase(lang) }));
       }
-      function syncMeta() { meta.setAttribute('content', isLight() ? '#f2f8f4' : '#0b130e'); }
-      document.getElementById('themeBtn').addEventListener('click', function () {
-        var next = isLight() ? 'dark' : 'light';
+      themeBtn.addEventListener('click', function () {
+        var next = MODES[(MODES.indexOf(mode()) + 1) % MODES.length];
+        root.classList.add('theme-anim');
         root.dataset.theme = next;
-        try { localStorage.setItem('theme', next); } catch (e) {}
-        syncMeta();
+        setTimeout(function () { root.classList.remove('theme-anim'); }, 450);
+        try { if (next === 'auto') localStorage.removeItem('theme'); else localStorage.setItem('theme', next); } catch (e) {}
+        syncTheme();
       });
-      syncMeta();
+      if (mq.addEventListener) mq.addEventListener('change', syncTheme);
 
-      apply();
+      /* ---------- Taal: Nederlands (standaard) of Engels ---------- */
+      function translate() {
+        root.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) { el.innerHTML = t(el.dataset.i18n); });
+        document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+          el.dataset.i18nAttr.split(';').forEach(function (pair) {
+            var p = pair.split(':');
+            el.setAttribute(p[0], t(p[1], el.dataset.name ? { name: el.dataset.name } : null));
+          });
+        });
+        document.querySelector('meta[name="description"]').setAttribute('content', t('metaDesc'));
+        document.getElementById('langLabel').textContent = t('langLabel');
+        document.getElementById('langBtn').setAttribute('aria-label', t('langAria'));
+        document.getElementById('langBtn').setAttribute('lang', lang === 'nl' ? 'en' : 'nl');
+        syncTheme();
+        apply();
+      }
+      document.getElementById('langBtn').addEventListener('click', function () {
+        lang = lang === 'nl' ? 'en' : 'nl';
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        translate();
+      });
+
+      translate();
     })();
   </script>
 </body>
